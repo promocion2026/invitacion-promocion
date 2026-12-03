@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnAbrirRsvp = document.getElementById('btnAbrirRsvp');
   const modalRsvp = document.getElementById('modalRsvp');
   const btnCerrarRsvp = document.getElementById('btnCerrarRsvp');
-  const btnCerrarFeedback = document.getElementById('btnCerrarFeedback');
   const btnVolverAtras = document.getElementById('btnVolverAtras');
   const formRsvp = document.getElementById('formRsvp');
   const rsvpFeedback = document.getElementById('rsvpFeedback');
@@ -15,43 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const radioNo = document.getElementById('asistenciaNo');
   const campoAcompanantes = document.getElementById('campoAcompanantes');
 
-  function crearTextoNegrita(texto) {
-    const strong = document.createElement('strong');
-    strong.textContent = texto;
-    return strong;
-  }
-
-  function renderFeedbackMsg(nombre, asistencia, acompanantes) {
-    if (!feedbackMsg) return;
-    feedbackMsg.textContent = '';
-
-    if (asistencia === 'si') {
-      feedbackMsg.append('¡Muchas gracias ', crearTextoNegrita(nombre), '! ');
-      feedbackMsg.appendChild(document.createElement('br'));
-      feedbackMsg.append('Hemos registrado tu asistencia con ', crearTextoNegrita(String(acompanantes)), ' acompañante(s).');
-      feedbackMsg.appendChild(document.createElement('br'));
-      feedbackMsg.append(
-        '¡Te esperamos para compartir esta velada inolvidable junto a ',
-        crearTextoNegrita('Jhonmy Quintana .L'),
-        ' · Promoción ',
-        crearTextoNegrita('KINTSUGI 2026'),
-        '!'
-      );
-    } else {
-      feedbackMsg.append('Gracias por avisarnos, ', crearTextoNegrita(nombre), '.');
-      feedbackMsg.appendChild(document.createElement('br'));
-      feedbackMsg.append('Lamentamos que no puedas acompañarnos en esta gran noche de celebración.');
-      feedbackMsg.appendChild(document.createElement('br'));
-      feedbackMsg.append('¡Te llevamos en el corazón y tus buenos deseos estarán presentes!');
-    }
-  }
-
   // Abrir Modal
   function abrirModal() {
     if (!modalRsvp) return;
     modalRsvp.classList.remove('hidden');
     modalRsvp.classList.add('flex');
     document.body.classList.add('overflow-hidden');
+    // Reiniciar vista de feedback si estaba abierta
     if (rsvpFeedback) rsvpFeedback.classList.add('hidden');
     if (formRsvp) formRsvp.classList.remove('hidden');
   }
@@ -66,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnAbrirRsvp) btnAbrirRsvp.addEventListener('click', abrirModal);
   if (btnCerrarRsvp) btnCerrarRsvp.addEventListener('click', cerrarModal);
-  if (btnCerrarFeedback) btnCerrarFeedback.addEventListener('click', cerrarModal);
   if (btnVolverAtras) btnVolverAtras.addEventListener('click', cerrarModal);
 
   // Cerrar con Escape o clic en backdrop
@@ -109,19 +77,34 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      formRsvp.classList.add('hidden');
+      // Simulación de envío exitoso visual
+      if (formRsvp) formRsvp.classList.add('hidden');
       if (rsvpFeedback) {
         rsvpFeedback.classList.remove('hidden');
-        renderFeedbackMsg(nombre, asistencia, acompanantes);
+        if (feedbackMsg) {
+          if (asistencia === 'si') {
+            feedbackMsg.innerHTML = `
+              ¡Muchas gracias <strong>${nombre}</strong>! 🎉<br>
+              Hemos registrado tu asistencia con <strong>${acompanantes}</strong> acompañante(s).<br>
+              ¡Te esperamos en la gran noche de celebración de <strong>Paloma Martel</strong> · Promoción <strong>KINTSUGI 2026</strong>!
+            `;
+          } else {
+            feedbackMsg.innerHTML = `
+              Gracias por avisarnos, <strong>${nombre}</strong>.<br>
+              Lamentamos que no puedas acompañarnos en esta gran noche de celebración.<br>
+              ¡Te llevamos en el corazón y tus buenos deseos estarán presentes!
+            `;
+          }
+        }
       }
 
-      // Preparar enlace para WhatsApp
+      // Preparar enlace opcional para WhatsApp
       const btnWhatsapp = document.getElementById('btnEnviarWhatsApp');
       if (btnWhatsapp) {
         const textoMsg = encodeURIComponent(
-          `¡Hola! Confirmo mi asistencia para la Fiesta de Promoción de Jhonmy Quintana .L · KINTSUGI 2026:\n- Nombre: ${nombre}\n- Asistencia: ${asistencia === 'si' ? 'Sí asistiré 🎉' : 'No podré asistir'}\n- Acompañantes: ${asistencia === 'si' ? acompanantes : '0'}${dedicatoria ? `\n- Mensaje: ${dedicatoria}` : ''}`
+          `¡Hola! Confirmo mi asistencia para la Fiesta de Promoción de Paloma Martel · KINTSUGI 2026:\n- Nombre: ${nombre}\n- Asistencia: ${asistencia === 'si' ? 'Sí asistiré 🎉' : 'No podré asistir'}\n- Acompañantes: ${asistencia === 'si' ? acompanantes : '0'}${dedicatoria ? `\n- Mensaje: ${dedicatoria}` : ''}`
         );
-        btnWhatsapp.href = `https://wa.me/51979443870?text=${textoMsg}`;
+        btnWhatsapp.href = `https://wa.me/51921664150?text=${textoMsg}`;
         btnWhatsapp.classList.remove('hidden');
         window.open(btnWhatsapp.href, '_blank', 'noopener,noreferrer');
       }

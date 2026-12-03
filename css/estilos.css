@@ -1,15 +1,25 @@
 /* ==========================================================================
-   ESTILOS.CSS - BASE ROSA CHAMPAGNE LUMINOSA + BANDAS CIRUELA CON CRISTAL Y LUCES
+   ESTILOS.CSS - ESTILOS PERSONALIZADOS Y COMPONENTES VISUALES
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap');
+/* --- Importación de Fuentes Elegantes desde Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700;800&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Parisienne&family=Pinyon+Script&display=swap');
+
+/* --- Clases Utilitarias de Tipografía --- */
+.font-script-title {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+}
+  
+.font-script-subtitle {
+  font-family: 'Parisienne', 'Pinyon Script', cursive;
+}
 
 .font-serif-display {
   font-family: 'Cinzel', serif;
   letter-spacing: 0.08em;
 }
 
-.font-serif-editorial {
+.font-serif-body {
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
@@ -17,205 +27,184 @@
   font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
 }
 
-/* --- Fondos Base Luminosos Rosa Champagne, Marfil & Beige Nude --- */
-body {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(232, 197, 201, 0.45) 0%, transparent 48rem),
-    linear-gradient(180deg, #FFF9F2 0%, #F5EEE7 52%, #E9DCD1 100%);
-  color: #6D4E4C;
+/* --- Fondos y Gradientes de Vino Tinto y Borgoña --- */
+.bg-gradient-vino-principal {
+  background: radial-gradient(circle at 50% 18%, #4a0d1f 0%, #2b0611 50%, #150207 100%);
 }
 
-.bg-luxury-cover {
-  background:
-    radial-gradient(circle at 50% 46%, rgba(255, 249, 242, 0.9) 0%, rgba(232, 213, 181, 0.32) 45%, rgba(232, 197, 201, 0.42) 100%),
-    linear-gradient(160deg, #FFF9F2 0%, #F5EEE7 40%, #E9DCD1 76%, #E8C5C9 100%);
-  position: relative;
-}
-
+/* Fondo Dinámico Animado Continuo para el Interior de Gala */
 .bg-interior-luxury {
-  background:
-    radial-gradient(circle at 15% 10%, rgba(232, 197, 201, 0.42) 0%, transparent 45%),
-    radial-gradient(circle at 86% 32%, rgba(232, 213, 181, 0.42) 0%, transparent 48%),
-    radial-gradient(circle at 18% 68%, rgba(217, 166, 174, 0.34) 0%, transparent 46%),
-    linear-gradient(180deg, #FFF9F2 0%, #F5EEE7 28%, #FFF9F2 56%, #F5EEE7 82%, #E9DCD1 100%);
-  background-size: 145% 145%;
-  animation: luxuryGradientShift 22s ease-in-out infinite alternate;
+  background: 
+    radial-gradient(circle at 50% 8%, rgba(110, 16, 45, 0.55) 0%, transparent 60%),
+    radial-gradient(circle at 10% 35%, rgba(75, 10, 30, 0.5) 0%, transparent 55%),
+    radial-gradient(circle at 90% 65%, rgba(95, 14, 40, 0.45) 0%, transparent 55%),
+    radial-gradient(circle at 50% 90%, rgba(70, 8, 26, 0.5) 0%, transparent 60%),
+    linear-gradient(180deg, #24050e 0%, #3a0a18 20%, #1d030a 45%, #320715 70%, #140106 100%);
+  background-size: 160% 160%;
+  animation: luxuryGradientShift 20s ease-in-out infinite alternate;
   position: relative;
 }
 
-.luxury-velvet-texture,
-.luxury-texture-overlay {
-  background-image: radial-gradient(rgba(201, 154, 131, 0.08) 1px, transparent 0);
-  background-size: 22px 22px;
-}
-
-.luxury-vignette {
-  box-shadow:
-    inset 0 0 85px rgba(201, 154, 131, 0.16),
-    inset 0 0 28px rgba(217, 166, 174, 0.14);
-}
-
-/* Orbes suaves pastel para el fondo claro */
+/* Orbes luminosos ambientales difuminados que se desplazan lentamente */
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(75px);
+  filter: blur(80px);
   z-index: 1;
 }
 
 .ambient-orb-1 {
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(232, 197, 201, 0.45) 0%, transparent 72%);
-  top: 8%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(165, 28, 70, 0.35) 0%, transparent 70%);
+  top: 12%;
   left: -80px;
-  animation: orbDrift1 22s ease-in-out infinite alternate;
+  animation: orbDrift1 20s ease-in-out infinite alternate;
 }
 
 .ambient-orb-2 {
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(232, 213, 181, 0.45) 0%, transparent 72%);
-  top: 44%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(140, 20, 58, 0.3) 0%, transparent 70%);
+  top: 48%;
   right: -90px;
   animation: orbDrift2 24s ease-in-out infinite alternate;
 }
 
 .ambient-orb-3 {
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(217, 166, 174, 0.34) 0%, transparent 72%);
-  bottom: 12%;
-  left: 6%;
-  animation: orbDrift3 20s ease-in-out infinite alternate;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(180, 35, 80, 0.3) 0%, transparent 70%);
+  bottom: 8%;
+  left: 10%;
+  animation: orbDrift3 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb-4 {
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(circle, rgba(201, 154, 131, 0.25) 0%, transparent 72%);
-  top: 72%;
-  right: 10%;
-  animation: orbDrift2 19s ease-in-out infinite alternate;
-}
-
-/* --- Bandas Oscuras Ciruela Aterciopelado con Luces Brillantes Bokeh --- */
-.dark-crystal-band {
-  background:
-    radial-gradient(circle at 20% 25%, rgba(232, 197, 201, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 80% 75%, rgba(232, 213, 181, 0.22) 0%, transparent 50%),
-    linear-gradient(165deg, #26111D 0%, #3D1E2E 52%, #24101B 100%);
-  border-top: 1.2px solid rgba(201, 154, 131, 0.55);
-  border-bottom: 1.2px solid rgba(201, 154, 131, 0.55);
-  box-shadow:
-    inset 0 18px 40px rgba(24, 10, 18, 0.45),
-    inset 0 -18px 40px rgba(24, 10, 18, 0.45);
-  position: relative;
-  overflow: hidden;
-}
-
-.band-bokeh-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(48px);
-  z-index: 1;
-}
-
-.band-bokeh-1 {
-  width: 240px;
-  height: 240px;
-  background: radial-gradient(circle, rgba(255, 249, 242, 0.52) 0%, rgba(232, 197, 201, 0.38) 50%, transparent 75%);
-  top: -30px;
-  left: -40px;
-  animation: orbDrift1 16s ease-in-out infinite alternate;
-}
-
-.band-bokeh-2 {
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(circle, rgba(232, 213, 181, 0.52) 0%, rgba(201, 154, 131, 0.36) 50%, transparent 75%);
-  bottom: -40px;
-  right: -30px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(165, 28, 70, 0.16) 45%, transparent 72%);
+  top: 66%;
+  right: 8%;
   animation: orbDrift2 18s ease-in-out infinite alternate;
 }
 
-.band-bokeh-3 {
-  width: 190px;
-  height: 190px;
-  background: radial-gradient(circle, rgba(255, 249, 242, 0.42) 0%, rgba(217, 166, 174, 0.34) 52%, transparent 75%);
-  top: 42%;
-  left: 48%;
-  transform: translate(-50%, -50%);
-  animation: orbDrift3 15s ease-in-out infinite alternate;
+/* Textura suave de terciopelo de gala para el interior */
+.luxury-velvet-texture {
+  background-image: radial-gradient(rgba(245, 235, 215, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
-/* --- Marco Geométrico Rose Gold --- */
+/* Fondo Premium exclusivo para la Portada Inicial */
+.bg-luxury-cover {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(94, 15, 39, 0.45) 0%, rgba(43, 6, 17, 0) 65%),
+    radial-gradient(circle at 50% 15%, #520b1e 0%, #29040e 45%, #120105 100%);
+  position: relative;
+}
+
+/* Textura sutil de terciopelo / papel fino de algodón mediante micro-puntos */
+.luxury-texture-overlay {
+  background-image: radial-gradient(rgba(245, 235, 215, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Viñeta oscura periférica para dar máxima profundidad de gala */
+.luxury-vignette {
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.88), inset 0 0 45px rgba(10, 0, 3, 0.95);
+}
+
+/* Marco ornamental dorado / champán perimetral */
 .ornamental-frame {
   position: absolute;
   inset: 12px;
-  border: 1px solid rgba(201, 154, 131, 0.52);
-  border-radius: 12px;
+  border: 1px solid rgba(223, 201, 165, 0.38);
   pointer-events: none;
   z-index: 5;
 }
 
 .ornamental-frame-inner {
   position: absolute;
-  inset: 17px;
-  border: 0.75px solid rgba(201, 154, 131, 0.28);
-  border-radius: 8px;
+  inset: 16px;
+  border: 0.5px solid rgba(223, 201, 165, 0.2);
   pointer-events: none;
   z-index: 5;
 }
 
 @media (min-width: 768px) {
-  .ornamental-frame { inset: 18px; border-radius: 16px; }
-  .ornamental-frame-inner { inset: 24px; border-radius: 12px; }
+  .ornamental-frame {
+    inset: 18px;
+  }
+
+  .ornamental-frame-inner {
+    inset: 24px;
+  }
 }
 
+/* Esquinas ornamentales con filigranas */
 .frame-corner {
   position: absolute;
   width: 44px;
   height: 44px;
   pointer-events: none;
   z-index: 6;
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 @media (min-width: 768px) {
-  .frame-corner { width: 58px; height: 58px; }
+  .frame-corner {
+    width: 62px;
+    height: 62px;
+  }
 }
 
-.frame-corner-tl { top: 10px; left: 10px; }
-.frame-corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-.frame-corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-.frame-corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
+.frame-corner-tl {
+  top: 8px;
+  left: 8px;
+}
+
+.frame-corner-tr {
+  top: 8px;
+  right: 8px;
+  transform: scaleX(-1);
+}
+
+.frame-corner-bl {
+  bottom: 8px;
+  left: 8px;
+  transform: scaleY(-1);
+}
+
+.frame-corner-br {
+  bottom: 8px;
+  right: 8px;
+  transform: scale(-1);
+}
 
 @media (min-width: 768px) {
-  .frame-corner-tl { top: 14px; left: 14px; }
-  .frame-corner-tr { top: 14px; right: 14px; }
-  .frame-corner-bl { bottom: 14px; left: 14px; }
-  .frame-corner-br { bottom: 14px; right: 14px; }
+  .frame-corner-tl {
+    top: 12px;
+    left: 12px;
+  }
+
+  .frame-corner-tr {
+    top: 12px;
+    right: 12px;
+  }
+
+  .frame-corner-bl {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .frame-corner-br {
+    bottom: 12px;
+    right: 12px;
+  }
 }
 
-/* Títulos rose gold en secciones claras / champagne luminoso en bandas oscuras */
-.text-foil-gold {
-  background: linear-gradient(135deg, #8E625C 0%, #C99A83 36%, #B07E69 72%, #D9A6AE 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 2px rgba(201, 154, 131, 0.22));
-}
-
-.text-foil-light {
-  background: linear-gradient(135deg, #FFF9F2 0%, #E8D5B5 38%, #E8C5C9 72%, #FFF9F2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 6px rgba(24, 10, 18, 0.45));
-}
-
-/* --- Sobre Satinado Rosa Champagne --- */
+/* Halo de luz cálida detrás del sobre */
 .envelope-halo {
   position: absolute;
   top: 50%;
@@ -223,25 +212,67 @@ body {
   transform: translate(-50%, -50%);
   width: 360px;
   height: 260px;
-  background: radial-gradient(ellipse at center, rgba(232, 197, 201, 0.56) 0%, rgba(232, 213, 181, 0.34) 48%, rgba(255, 249, 242, 0) 76%);
+  background: radial-gradient(ellipse at center, rgba(168, 32, 69, 0.45) 0%, rgba(123, 22, 53, 0.22) 45%, rgba(0, 0, 0, 0) 75%);
   pointer-events: none;
   z-index: 1;
 }
 
 @media (min-width: 768px) {
-  .envelope-halo { width: 490px; height: 340px; }
+  .envelope-halo {
+    width: 500px;
+    height: 350px;
+  }
 }
 
+/* Efecto Foil Plateado / Dorado para Textos */
+.text-foil-silver {
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #cbd5e1 70%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.text-foil-gold {
+  background: linear-gradient(135deg, #fffbeb 0%, #f3dfb2 30%, #c99b4d 70%, #fef3c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* --- Efecto Polaroid --- */
+.polaroid-card {
+  background: #ffffff;
+  padding: 8px 8px 24px 8px;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.65), 0 4px 8px -2px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.polaroid-card:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.8), 0 8px 12px -3px rgba(0, 0, 0, 0.5);
+}
+
+.polaroid-img-wrapper {
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  background-color: #2b0811;
+  border-radius: 2px;
+}
+
+/* --- Sobre Satinado Elegante (Fiel a la imagen de referencia) --- */
 .envelope-box {
-  width: 332px;
-  height: 216px;
+  width: 340px;
+  height: 221px;
   position: relative;
-  border: 1px solid rgba(201, 154, 131, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 10px;
   box-shadow:
-    0 22px 44px -14px rgba(176, 126, 105, 0.34),
-    0 8px 18px -6px rgba(176, 126, 105, 0.22),
-    0 0 28px rgba(255, 249, 242, 0.72);
+    0 25px 50px -12px rgba(0, 0, 0, 0.95),
+    0 10px 20px -5px rgba(0, 0, 0, 0.8),
+    0 0 35px rgba(255, 255, 255, 0.15),
+    0 0 24px rgba(223, 201, 165, 0.16);
   overflow: visible;
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
@@ -250,16 +281,17 @@ body {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(255, 249, 242, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 6px;
+  box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.12);
   pointer-events: none;
   z-index: 6;
 }
 
 @media (min-width: 768px) {
   .envelope-box {
-    width: 440px;
-    height: 286px;
+    width: 450px;
+    height: 292px;
     border-radius: 12px;
   }
 }
@@ -267,11 +299,12 @@ body {
 .envelope-wrapper:hover .envelope-box {
   transform: translateY(-3px);
   box-shadow:
-    0 28px 52px -12px rgba(176, 126, 105, 0.42),
-    0 12px 24px -6px rgba(176, 126, 105, 0.28),
-    0 0 36px rgba(232, 213, 181, 0.55);
+    0 30px 60px -10px rgba(0, 0, 0, 0.98),
+    0 14px 25px -5px rgba(0, 0, 0, 0.85),
+    0 0 45px rgba(255, 255, 255, 0.25);
 }
 
+/* Fondo interior del sobre (Forro de terciopelo visible al abrir) */
 .envelope-back-svg {
   position: absolute;
   inset: 0;
@@ -281,17 +314,18 @@ body {
   pointer-events: none;
 }
 
+/* Tarjeta interior que emerge FÍSICAMENTE desde adentro del sobre */
 .inner-card {
-  width: 274px;
-  height: 188px;
-  background: linear-gradient(145deg, #FFF9F2 0%, #F5EEE7 58%, #E9DCD1 100%);
-  border: 1.5px solid #C99A83;
-  border-radius: 6px;
-  box-shadow:
-    0 14px 28px rgba(176, 126, 105, 0.22),
-    inset 0 0 18px rgba(232, 197, 201, 0.28);
+  width: 275px;
+  height: 190px;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 50%, #f5efe6 100%);
+  border: 1.5px solid #dfc9a5;
+  border-radius: 5px;
+  box-shadow: 
+    0 12px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 15px rgba(212, 175, 55, 0.12);
   position: absolute;
-  top: 20px;
+  top: 22px;
   left: 50%;
   transform: translateX(-50%) translateY(25px);
   z-index: 2;
@@ -302,13 +336,14 @@ body {
 
 @media (min-width: 768px) {
   .inner-card {
-    width: 364px;
-    height: 248px;
-    top: 26px;
-    transform: translateX(-50%) translateY(32px);
+    width: 365px;
+    height: 250px;
+    top: 28px;
+    transform: translateX(-50%) translateY(35px);
   }
 }
 
+/* Base del sobre (bolsillo satinado frontal que cubre la base de la carta) */
 .envelope-pocket-svg {
   position: absolute;
   inset: 0;
@@ -318,6 +353,7 @@ body {
   pointer-events: none;
 }
 
+/* Solapa triangular superior (Se abre en 3D con cintas y destello) */
 .envelope-flap-top {
   position: absolute;
   top: 0;
@@ -325,97 +361,209 @@ body {
   width: 100%;
   height: 64%;
   transform-origin: top center;
-  transition: transform 1.25s 0.3s cubic-bezier(0.65, 0, 0.35, 1);
-  filter: drop-shadow(0 5px 10px rgba(176, 126, 105, 0.24));
+  transition: transform 1.35s 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
   z-index: 4;
 }
 
+.envelope-wrapper.open .envelope-flap-top {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+/* Broche joya central con lazo y gema facetada (Clickable trigger) */
 .wax-seal-btn {
   position: absolute;
   left: 50%;
   top: 55.2%;
   transform: translate(-50%, -38.75%);
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   background: transparent;
   cursor: pointer;
   z-index: 5;
-  filter: drop-shadow(0 6px 14px rgba(176, 126, 105, 0.36));
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85));
   transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 @media (min-width: 768px) {
-  .wax-seal-btn { width: 106px; height: 106px; }
+  .wax-seal-btn {
+    width: 110px;
+    height: 110px;
+  }
 }
 
 .envelope-wrapper:not(.open) .wax-seal-btn:hover {
-  transform: translate(-50%, -38.75%) scale(1.07);
-  filter: drop-shadow(0 8px 20px rgba(176, 126, 105, 0.48)) drop-shadow(0 0 14px rgba(255, 249, 242, 0.9));
+  transform: translate(-50%, -38.75%) scale(1.08);
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.9));
 }
 
+/* --- Botón "CLICK PARA ABRIR" con líneas decorativas --- */
 .open-button-container {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .open-button-line {
   height: 1px;
-  width: 34px;
-  background: linear-gradient(90deg, transparent, #C99A83);
+  width: 38px;
+  background: linear-gradient(90deg, transparent, #dfc9a5, #fff4d0);
 }
 
 .open-button-line-right {
   height: 1px;
-  width: 34px;
-  background: linear-gradient(90deg, #C99A83, transparent);
+  width: 38px;
+  background: linear-gradient(90deg, #fff4d0, #dfc9a5, transparent);
 }
 
 @media (min-width: 768px) {
+
   .open-button-line,
-  .open-button-line-right { width: 52px; }
+  .open-button-line-right {
+    width: 55px;
+  }
 }
 
-/* --- Tarjetas Claras en Secciones Luminosas --- */
-.editorial-frame-main {
-  background: linear-gradient(165deg, #FFF9F2 0%, #F5EEE7 100%);
-  border: 1.4px solid rgba(201, 154, 131, 0.58);
-  border-radius: 14px;
-  box-shadow:
-    0 18px 38px -12px rgba(176, 126, 105, 0.25),
-    inset 0 0 0 1px rgba(255, 249, 242, 0.9);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+/* --- Sección inferior clara (Día & Hora, Ubicación, Confirmación) --- */
+.card-marfil-section {
+  background: #faf7f2;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
 }
 
-.editorial-frame-main:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 24px 46px -10px rgba(176, 126, 105, 0.34),
-    0 0 22px rgba(232, 197, 201, 0.45);
+/* --- Cinta adhesiva dorada estilo Washi Tape para fotos Polaroid --- */
+.tape-gold-washi {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 54px;
+  height: 16px;
+  background: linear-gradient(90deg, rgba(200, 160, 90, 0.65), rgba(255, 248, 225, 0.95), rgba(200, 160, 90, 0.65));
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
+  z-index: 10;
+  pointer-events: none;
 }
 
-.editorial-frame-sub {
-  background: #FFF9F2;
-  border: 1.2px solid rgba(201, 154, 131, 0.52);
-  border-radius: 12px;
-  box-shadow: 0 12px 24px -8px rgba(176, 126, 105, 0.22);
+.tape-gold-washi-corner {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  transform: rotate(45deg);
+  width: 44px;
+  height: 14px;
+  background: linear-gradient(90deg, rgba(200, 160, 90, 0.7), rgba(255, 248, 225, 0.95), rgba(200, 160, 90, 0.7));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Polaroids editoriales con marco marfil de gala y elevación al hover */
+.polaroid-editorial {
+  background: #ffffff;
+  padding: 8px 8px 24px 8px;
+  border-radius: 4px;
+  box-shadow: 
+    0 18px 38px -8px rgba(0, 0, 0, 0.85),
+    0 6px 14px -3px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  position: relative;
 }
 
-.editorial-frame-sub:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 32px -8px rgba(176, 126, 105, 0.3);
+.polaroid-editorial:hover {
+  transform: scale(1.04) rotate(0deg) !important;
+  box-shadow: 
+    0 25px 50px -10px rgba(0, 0, 0, 0.95),
+    0 0 25px rgba(223, 201, 165, 0.35);
+  z-index: 20;
 }
 
+/* --- Tarjeta Glassmorphism de Lujo para el Reproductor de Música --- */
+.player-glass-card {
+  background: rgba(18, 2, 7, 0.68);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.2px solid rgba(223, 201, 165, 0.38);
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.92),
+    0 10px 20px -5px rgba(0, 0, 0, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 0 30px rgba(223, 201, 165, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.player-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.6), transparent);
+}
+
+/* Aro brillante del botón Play/Pause */
+.play-btn-halo {
+  background: radial-gradient(circle, #dfc9a5 0%, #b88f4b 100%);
+  box-shadow: 
+    0 0 20px rgba(223, 201, 165, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.play-btn-halo:hover {
+  transform: scale(1.08);
+  box-shadow: 
+    0 0 28px rgba(223, 201, 165, 0.8),
+    0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Cuadrícula de 4 Tarjetas Independientes para la Cuenta Regresiva --- */
+.countdown-box {
+  background: radial-gradient(circle at 50% 20%, #4a1023 0%, #290612 70%, #150106 100%);
+  border: 1.2px solid rgba(223, 201, 165, 0.45);
+  border-radius: 14px;
+  box-shadow: 
+    0 12px 25px -5px rgba(0, 0, 0, 0.82),
+    0 4px 10px -2px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    inset 0 0 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.countdown-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 248, 220, 0.7);
+  box-shadow: 
+    0 16px 30px -5px rgba(0, 0, 0, 0.92),
+    0 0 18px rgba(223, 201, 165, 0.35);
+}
+
+.countdown-colon {
+  text-shadow: 0 0 10px rgba(223, 201, 165, 0.7);
+  animation: colonPulse 2s infinite ease-in-out;
+}
+
+/* --- Tarjetón de Gala Impreso (Día, Hora, Ubicación y Asistencia) --- */
 .stationery-card {
-  background: linear-gradient(180deg, rgba(255, 249, 242, 0.78) 0%, rgba(245, 238, 231, 0.75) 58%, rgba(233, 220, 209, 0.78) 100%);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border-radius: 26px;
-  border: 1.4px solid rgba(201, 154, 131, 0.54);
-  box-shadow:
-    0 18px 42px -14px rgba(176, 126, 105, 0.22),
-    inset 0 1px 0 rgba(255, 249, 242, 0.92);
+  background: linear-gradient(180deg, #fefdfa 0%, #f7f2e8 45%, #ece0ce 100%);
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 
+    0 -15px 45px rgba(0, 0, 0, 0.65),
+    0 30px 65px -15px rgba(0, 0, 0, 0.98),
+    inset 0 0 50px rgba(212, 175, 55, 0.08);
+  border: 1.8px solid #dfc9a5;
+  border-bottom: none;
   position: relative;
   overflow: hidden;
 }
@@ -423,196 +571,45 @@ body {
 .stationery-frame-inner {
   position: absolute;
   inset: 12px;
-  border: 1px solid rgba(201, 154, 131, 0.3);
-  border-radius: 18px;
+  border: 1px solid rgba(197, 159, 96, 0.32);
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
   pointer-events: none;
 }
 
+/* Insignias de Fecha, Hora y Recinto */
 .stationery-badge {
-  background: #FFF9F2;
-  border: 1.1px solid rgba(201, 154, 131, 0.48);
-  border-radius: 14px;
-  box-shadow: 0 8px 20px -6px rgba(176, 126, 105, 0.14);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  background: linear-gradient(135deg, #ffffff 0%, #fbf8f2 100%);
+  border: 1.2px solid #dfc9a5;
+  border-radius: 16px;
+  box-shadow: 
+    0 8px 20px -3px rgba(0, 0, 0, 0.08),
+    inset 0 0 15px rgba(223, 201, 165, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .stationery-badge:hover {
   transform: translateY(-2px);
-  border-color: #C99A83;
+  box-shadow: 
+    0 12px 24px -4px rgba(0, 0, 0, 0.12),
+    0 0 15px rgba(223, 201, 165, 0.25);
 }
 
-.luxury-light-card {
-  background: linear-gradient(160deg, #FFF9F2 0%, #F5EEE7 65%, #E9DCD1 100%);
-  border: 1.2px solid rgba(201, 154, 131, 0.48);
-  border-radius: 20px;
-  box-shadow: 0 14px 28px -10px rgba(176, 126, 105, 0.2);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.luxury-light-card::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(201, 154, 131, 0.22);
-  border-radius: 14px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.luxury-light-card:hover {
-  transform: translateY(-4px);
-  border-color: #C99A83;
-}
-
-/* --- Tarjetas Transparentes de Cristal sobre Bandas Oscuras (Música, Contador y Dress Code) --- */
-.player-glass-card,
-.countdown-box,
-.dresscode-glass-card {
-  background: linear-gradient(155deg, rgba(255, 249, 242, 0.14) 0%, rgba(232, 197, 201, 0.08) 48%, rgba(38, 17, 29, 0.42) 100%);
-  backdrop-filter: blur(18px) saturate(125%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  border: 1.2px solid rgba(232, 213, 181, 0.48);
-  box-shadow:
-    0 20px 44px -12px rgba(14, 5, 10, 0.55),
-    inset 0 1px 1px rgba(255, 249, 242, 0.36),
-    inset 0 0 28px rgba(232, 197, 201, 0.12);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.player-glass-card {
-  border-radius: 26px;
-}
-
-.countdown-box {
-  border-radius: 16px;
-}
-
-.dresscode-glass-card {
-  border-radius: 22px;
-}
-
-.youtube-player-container {
-  width: min(100%, 320px);
-  height: 200px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #24101B;
-}
-
-.youtube-player-container iframe {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.player-glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 18%;
-  right: 18%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 249, 242, 0.8), transparent);
-}
-
-.dresscode-glass-card::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(232, 213, 181, 0.2);
-  border-radius: 16px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.countdown-box:hover,
-.dresscode-glass-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 249, 242, 0.78);
-  box-shadow:
-    0 22px 46px -10px rgba(14, 5, 10, 0.65),
-    0 0 24px rgba(232, 197, 201, 0.3);
-}
-
-.dresscode-photo-wrap {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid rgba(232, 213, 181, 0.45);
-  box-shadow: 0 10px 22px rgba(14, 5, 10, 0.45);
-}
-
-.dresscode-photo-wrap img {
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dresscode-glass-card:hover .dresscode-photo-wrap img {
-  transform: scale(1.05);
-}
-
-/* --- Controles del Reproductor sobre Cristal --- */
-.play-btn-halo {
-  background: linear-gradient(135deg, #E8C5C9 0%, #D9A6AE 42%, #C99A83 80%, #E8D5B5 100%);
-  box-shadow:
-    0 0 24px rgba(232, 197, 201, 0.55),
-    0 6px 18px rgba(14, 5, 10, 0.45),
-    inset 0 1px 2px rgba(255, 249, 242, 0.85);
-  transition: all 0.3s ease;
-}
-
-.play-btn-halo:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 32px rgba(255, 249, 242, 0.75);
-}
-
-.music-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 4px;
-  background: linear-gradient(90deg, rgba(232, 197, 201, 0.5), rgba(232, 213, 181, 0.48));
-  border-radius: 9999px;
-  outline: none;
-}
-
-.music-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #FFF9F2;
-  border: 2px solid #C99A83;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(255, 249, 242, 0.85);
-}
-
-.music-slider::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #FFF9F2;
-  border: 2px solid #C99A83;
-  cursor: pointer;
-}
-
-/* --- Botones en Rose Gold & Rosa Viejo --- */
+/* Botón Google Maps de Lujo */
 .btn-gold-maps {
-  background: linear-gradient(135deg, #C99A83 0%, #D9A6AE 100%);
-  border: 1.2px solid #FFF9F2;
-  color: #FFF9F2;
+  background: linear-gradient(135deg, #2b0611 0%, #150106 100%);
+  border: 1.2px solid #dfc9a5;
+  color: #fff8eb;
   border-radius: 9999px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 11px 22px;
-  white-space: nowrap;
+  letter-spacing: 0.05em;
+  padding: 10px 26px;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 20px rgba(201, 154, 131, 0.36);
+  box-shadow: 0 6px 18px rgba(21, 1, 6, 0.4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -621,60 +618,190 @@ body {
 }
 
 .btn-gold-maps:hover {
-  background: linear-gradient(135deg, #D9A6AE 0%, #C99A83 100%);
+  background: linear-gradient(135deg, #480a1c 0%, #26040e 100%);
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(201, 154, 131, 0.46);
+  box-shadow: 
+    0 10px 25px rgba(21, 1, 6, 0.55),
+    0 0 20px rgba(223, 201, 165, 0.4);
 }
 
+/* Botón RSVP Dorado Principal de Gala */
 .btn-gold-rsvp {
-  background: linear-gradient(135deg, #D9A6AE 0%, #C99A83 60%, #E8D5B5 100%);
-  color: #FFF9F2;
+  background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 45%, #b8860b 100%);
+  color: #170208;
   border-radius: 9999px;
-  border: 1.2px solid rgba(255, 249, 242, 0.92);
+  border: 1.2px solid #ffffff;
   font-family: 'Cinzel', serif;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  padding: 13px 28px;
-  white-space: nowrap;
-  box-shadow:
-    0 12px 26px rgba(201, 154, 131, 0.38),
-    inset 0 1px 2px rgba(255, 249, 242, 0.65);
+  letter-spacing: 0.16em;
+  padding: 12px 32px;
+  box-shadow: 
+    0 12px 28px rgba(184, 134, 11, 0.45),
+    0 0 25px rgba(243, 229, 171, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   cursor: pointer;
   text-decoration: none;
 }
 
 .btn-gold-rsvp:hover {
-  transform: translateY(-2px) scale(1.02);
-  background: linear-gradient(135deg, #C99A83 0%, #D9A6AE 65%, #E8D5B5 100%);
-  box-shadow: 0 16px 32px rgba(201, 154, 131, 0.48);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 
+    0 16px 36px rgba(184, 134, 11, 0.65),
+    0 0 35px rgba(255, 248, 220, 0.7);
+  color: #000000;
 }
 
-.btn-volver-inicio {
-  color: #866562;
-  font-family: 'Cinzel', serif;
+/* Botones con estilo del video */
+.btn-dark-pill {
+  background: linear-gradient(180deg, #1f040b 0%, #120105 100%);
+  color: #faf7f2;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 9px 24px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(18, 1, 5, 0.35);
+  border: 1px solid rgba(226, 232, 240, 0.15);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-dark-pill:hover {
+  background: linear-gradient(180deg, #3d0918 0%, #23040c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(18, 1, 5, 0.45);
+  color: #ffffff;
+}
+
+/* Enlace Volver al inicio */
+.btn-volver-inicio {
+  color: #1f040b;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .btn-volver-inicio:hover {
-  color: #C99A83;
+  color: #7b1635;
+  opacity: 0.85;
 }
 
-/* --- Modal Marfil & Crema --- */
-.bg-modal-luxury {
-  background: linear-gradient(160deg, #FFF9F2 0%, #F5EEE7 62%, #E9DCD1 100%);
+/* --- Barra de progreso del reproductor de música --- */
+.music-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(223, 201, 165, 0.3);
+  border-radius: 2px;
+  outline: none;
+  transition: background 0.2s ease;
 }
 
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.music-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dfc9a5;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(223, 201, 165, 0.8);
+}
+
+/* --- Tarjetón Flotante Superior (cuando hay secciones oscuras intermedias) --- */
+.stationery-card-top {
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  border-bottom: 1.8px solid #dfc9a5;
+}
+
+.stationery-card-top .stationery-frame-inner {
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+}
+
+/* --- Tarjetas Oscuras de Gala (Dress Code y Regalos) --- */
+.luxury-dark-card {
+  background: radial-gradient(circle at 50% 0%, rgba(122, 19, 47, 0.42) 0%, rgba(24, 4, 10, 0.94) 68%, #0d0105 100%);
+  border: 1.2px solid rgba(223, 201, 165, 0.45);
+  border-radius: 20px;
+  box-shadow:
+    0 15px 35px -6px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 248, 220, 0.18),
+    inset 0 0 24px rgba(122, 19, 47, 0.18);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-dark-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(223, 201, 165, 0.16);
+  border-radius: 15px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.luxury-dark-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 230, 178, 0.8);
+  box-shadow:
+    0 20px 42px -6px rgba(0, 0, 0, 0.95),
+    0 0 26px rgba(212, 175, 55, 0.28),
+    inset 0 1px 2px rgba(255, 248, 220, 0.28);
+}
+
+.dresscode-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 201, 165, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.dresscode-photo-wrap img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-dark-card:hover .dresscode-photo-wrap img {
+  transform: scale(1.06);
+}
+
+.music-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dfc9a5;
+  cursor: pointer;
+  border: none;
+}
+
+/* Ocultar barra de scroll para vista pulida móvil */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .envelope-flap-top,
